@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💎 이든웹진 2026년 5월 29일 호</title>
+<style>
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f4f6f9;
+  }
+  .magazine-container {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+  
+  /* 캡처 이미지 스타일의 D-Day 배너 */
+  .capture-banner {
+    background: linear-gradient(135deg, #27ae60, #1e8449);
+    border-radius: 12px;
+    padding: 45px 20px;
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 20px rgba(39, 174, 96, 0.25);
+  }
+  .capture-banner h1 {
+    margin: 0 0 15px 0;
+    font-size: 2.8em;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+  }
+  .capture-banner p {
+    margin: 0 0 30px 0;
+    font-size: 1.15em;
+    color: #e8f8f5;
+    letter-spacing: -0.5px;
+  }
+  .capture-d-days {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .capture-d-day-badge {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    padding: 12px 28px;
+    font-size: 1.1em;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    letter-spacing: 0.5px;
+  }
+
+  h2.section-title {
+    color: #2980b9;
+    margin-top: 45px;
+    border-left: 5px solid #2980b9;
+    padding-left: 12px;
+    font-size: 1.55em;
+    letter-spacing: -0.5px;
+  }
+
+  .quote-box {
+    border-left: 4px solid #f39c12;
+    background: #fef9e7;
+    padding: 18px 20px;
+    margin: 20px 0;
+    font-size: 1.05em;
+    border-radius: 0 8px 8px 0;
+    color: #34495e;
+  }
+  .content-section {
+    margin-bottom: 45px;
+  }
+  
+  /* 영어 직독직해 및 TTS 스타일 */
+  .english-block {
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border-left: 4px solid #3498db;
+  }
+  .english-block p {
+    margin: 6px 0;
+    font-size: 1.05em;
+  }
+  .source-text {
+    font-size: 0.9em;
+    color: #7f8c8d;
+    margin-bottom: 10px;
+  }
+  .eng-sentence {
+    cursor: pointer;
+    color: #2980b9;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 6px;
+    transition: background 0.2s;
+  }
+  .eng-sentence:hover {
+    background-color: #eaf2f8;
+  }
+  
+  .instruction-banner {
+    background-color: #3498db;
+    color: #fff;
+    padding: 10px 15px;
+    font-size: 0.95em;
+    font-weight: bold;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+  }
+
+  .interactive-wrapper {
+    background: #f8f9fa;
+    border: 1px solid #d5dbdb;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    margin-bottom: 15px;
+  }
+  .interactive-chunk {
+    padding: 15px 20px;
+    border-bottom: 1px dashed #d5dbdb;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .interactive-chunk:hover {
+    background-color: #eaf2f8;
+  }
+  .interactive-chunk:last-child {
+    border-bottom: none;
+  }
+  .interactive-chunk p.eng {
+    margin: 0;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+  .interactive-chunk p.kor {
+    margin: 8px 0 0 0;
+    font-size: 1em;
+    color: #16a085;
+    font-weight: bold;
+    display: none;
+  }
+  
+  /* 영어 단어장 스타일 */
+  .vocab-list {
+    background: #ffffff;
+    border: 1px solid #d5dbdb;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  }
+  .vocab-instruction {
+    background-color: #9b59b6;
+    color: #fff;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    font-weight: bold;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    display: inline-block;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .interactive-vocab {
+    background: #fdfefe;
+    border: 1px solid #e5e8e8;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .interactive-vocab:hover {
+    background-color: #f5b041;
+    border-color: #f39c12;
+    color: #fff;
+  }
+  .eng-word {
+    font-weight: bold;
+    font-size: 1.05em;
+  }
+  .kor-meaning {
+    color: #c0392b;
+    font-weight: bold;
+    display: none;
+  }
+  .interactive-vocab.active {
+    background-color: #fef9e7;
+    border-color: #f39c12;
+  }
+  .interactive-vocab.active .eng-word {
+    color: #d35400;
+  }
+  
+  /* 한국사 퀴즈 스타일 */
+  .quiz-box {
+    background: #eef7f2;
+    border: 1px solid #2ecc71;
+    padding: 22px;
+    border-radius: 8px;
+    margin-top: 20px;
+  }
+  .quiz-options {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+  }
+  .quiz-options li {
+    background: #fff;
+    border: 1px solid #bdc3c7;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .quiz-options li:hover {
+    background: #f4f6f7;
+    border-color: #95a5a6;
+  }
+  .quiz-correct {
+    background-color: #d5f5e3 !important;
+    border-color: #2ecc71 !important;
+    color: #1e8449 !important;
+  }
+  .quiz-wrong {
+    background-color: #fdedec !important;
+    border-color: #e74c3c !important;
+    color: #c0392b !important;
+    text-decoration: line-through;
+  }
+  #quiz-feedback {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+  }
+
+  /* 한국사 용어사전 스타일 */
+  .history-terms {
+    background: #fdf2e9;
+    border: 1px solid #e67e22;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 25px;
+  }
+  .history-terms h4 {
+    margin-top: 0;
+    color: #d35400;
+    border-bottom: 2px solid #edbb99;
+    padding-bottom: 10px;
+  }
+  .interactive-term {
+    background: #fff;
+    border: 1px solid #edbb99;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .interactive-term:hover {
+    background: #fcf3cf;
+  }
+  .term-title {
+    font-weight: bold;
+    color: #b9770e;
+    font-size: 1.05em;
+    display: block;
+  }
+  .term-desc {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #fad7a1;
+    color: #34495e;
+    display: none;
+    font-size: 0.95em;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 0.95em;
+    color: #34495e;
+    background: #eaeded;
+    padding: 30px;
+    border-radius: 8px;
+    margin-top: 60px;
+    border-top: 3px solid #bdc3c7;
+  }
+  .footer strong {
+    color: #2c3e50;
+    font-size: 1.2em;
+  }
+</style>
+</head>
+<body>
+
+<div class="magazine-container">
+  
+  <div class="capture-banner">
+    <h1>이든웹진</h1>
+    <p>2026년 5월 29일 금요일, 다가오는 주말을 앞두고 끝까지 최선을 다하는 당신을 응원합니다.</p>
+    <div class="capture-d-days">
+      <span class="capture-d-day-badge">대수능 D-174</span>
+      <span class="capture-d-day-badge">1학기 기말고사 D-27</span>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2 class="section-title">✍️ Editor's Message</h2>
+    <p>안녕하세요! 흔들림 없는 목표 달성의 페이스메이커, <strong>이든관리형학습센터</strong>입니다.</p>
+    <p>어느덧 한 주를 마무리하는 금요일입니다. 주말이 다가오면 마음이 들뜨거나, 한 주간 쌓인 피로에 집중력이 흐트러지기 쉽습니다. 하지만 합격을 가르는 진정한 차이는 남들이 쉬어갈 때 자신의 템포를 잃지 않고 묵묵히 버텨내는 순간에 만들어집니다.</p>
+    <p>수능 D-174, 기말고사 D-27. 이제는 하루하루의 누적이 곧 실전의 무기가 되는 시기입니다. 이번 주말 역시 빈틈없는 계획과 확실한 실행으로 여러분의 흔들림 없는 의지를 증명해 보세요. 이든웹진이 언제나 든든한 러닝메이트가 되어드리겠습니다!</p>
+  </div>
+
+  <div class="content-section">
+    <h2 class="section-title">💡 오늘의 기획 기사 : 수면을 활용한 기억 공고화 (Sleep Consolidation)</h2>
+    <p>시험이 다가올수록 불안한 마음에 잠을 줄여가며 무리하게 책상 앞에 앉아 있지는 않나요? 때로는 '잘 자는 것'이 가장 훌륭한 공부법이 될 수 있습니다. 뇌과학이 증명한 <strong>수면과 기억의 비밀</strong>을 소개합니다.</p>
+    
+    <div class="quote-box">
+      <strong>[오늘의 학습법] 수면을 활용한 기억 공고화 (Sleep Consolidation)</strong><br><br>
+      잠들기 직전에 그날 공부한 핵심 내용을 훑어보고 충분한 수면을 취해 뇌의 기억 처리 과정을 최적화하는 방법입니다. 잠을 자는 동안 뇌가 스스로 낮에 배운 정보들을 차곡차곡 정리하여 장기 기억으로 확실하게 응고화해 줍니다.
+    </div>
+
+    <ul>
+      <li><strong>1. 잠들기 30분 전, '골든타임' 활용하기:</strong> 수면 직전은 외부의 새로운 자극이 차단되어 뇌가 마지막으로 입력된 정보를 가장 선명하게 기억하는 시간입니다. 하루 종일 외워지지 않았던 영단어나 복잡한 공식을 가볍게 훑어보세요.</li>
+      <li><strong>2. 충분한 수면(최소 6~7시간) 확보하기:</strong> 잠을 자는 동안 우리의 뇌는 쉬는 것이 아니라 낮에 습득한 지식을 폴더별로 분류하고 불필요한 단기 기억을 삭제하며 핵심 정보를 장기 기억으로 저장합니다. 수면을 줄이는 것은 스스로 기억 저장소를 파괴하는 것과 같습니다.</li>
+      <li><strong>3. 기상 직후 가볍게 인출(Retrieval)하기:</strong> 아침에 눈을 떴을 때, 어젯밤 자기 전에 외웠던 내용을 머릿속으로 다시 한번 떠올려 보세요. 이 짧은 인출 연습이 기억의 연결 고리를 강철처럼 단단하게 만들어 줍니다.</li>
+    </ul>
+  </div>
+
+  <div class="content-section">
+    <h2 class="section-title">📖 1일 1문장 직독직해 연습하기</h2>
+    <p>미사이든학원의 탄탄한 커리큘럼 노하우를 담아 매일 수능 기출 1문장을 완벽하게 부숴봅시다! 의미 단위(Chunk)로 끊어서 읽으면 해석의 속도와 정확도가 놀라울 정도로 올라갑니다.</p>
+
+    <div class="instruction-banner">👆 <strong>아래의 영어 원문, 의미 단위, 그리고 영단어를 클릭하면 자동으로 원어민 음성이 재생되며 해석(뜻)이 나타납니다!</strong></div>
+
+    <div class="english-block">
+      <div class="source-text">📝 <strong>출처:</strong> 수능 영어 기출 응용 문장 분석</div>
+      <p><strong>[원문] (아래 영어 문장을 클릭하면 원어민 음성이 재생됩니다)</strong></p>
+      <p class="eng-sentence" data-tts="Many people make the mistake of only operating along the safe zones, and in the process they miss the opportunity to achieve greater things.">
+        Many people make the mistake of only operating along the safe zones, and in the process they miss the opportunity to achieve greater things.
+      </p>
+      <br>
+      <p><strong>[의미 단위 끊어 읽기]</strong></p>
+      <p>Many people make the mistake / of only operating along the safe zones, / and in the process / they miss the opportunity / to achieve greater things.</p>
+    </div>
+    
+    <div class="interactive-wrapper">
+      <div class="interactive-chunk" data-tts="Many people make the mistake">
+        <p class="eng">Many people make the mistake</p>
+        <p class="kor">많은 사람들이 실수를 저지른다</p>
+      </div>
+      <div class="interactive-chunk" data-tts="of only operating along the safe zones,">
+        <p class="eng">of only operating along the safe zones,</p>
+        <p class="kor">오직 안전 구역을 따라서만 움직이는(행동하는)</p>
+      </div>
+      <div class="interactive-chunk" data-tts="and in the process">
+        <p class="eng">and in the process</p>
+        <p class="kor">그리고 그 과정에서</p>
+      </div>
+      <div class="interactive-chunk" data-tts="they miss the opportunity">
+        <p class="eng">they miss the opportunity</p>
+        <p class="kor">그들은 기회를 놓친다</p>
+      </div>
+      <div class="interactive-chunk" data-tts="to achieve greater things.">
+        <p class="eng">to achieve greater things.</p>
+        <p class="kor">더 위대한 것들을 성취할.</p>
+      </div>
+    </div>
+
+    <div class="vocab-list">
+      <div class="vocab-instruction">👇 영단어를 클릭하여 발음을 듣고 뜻을 확인하세요!</div>
+      <div class="vocab-grid">
+        <div class="interactive-vocab" data-tts="mistake">
+          <span class="eng-word">mistake</span>
+          <span class="kor-meaning">실수, 오류</span>
+        </div>
+        <div class="interactive-vocab" data-tts="operate">
+          <span class="eng-word">operate</span>
+          <span class="kor-meaning">움직이다, 작동하다, 수술하다</span>
+        </div>
+        <div class="interactive-vocab" data-tts="safe zone">
+          <span class="eng-word">safe zone</span>
+          <span class="kor-meaning">안전 지대</span>
+        </div>
+        <div class="interactive-vocab" data-tts="process">
+          <span class="eng-word">process</span>
+          <span class="kor-meaning">과정, 처리하다</span>
+        </div>
+        <div class="interactive-vocab" data-tts="opportunity">
+          <span class="eng-word">opportunity</span>
+          <span class="kor-meaning">기회</span>
+        </div>
+        <div class="interactive-vocab" data-tts="achieve">
+          <span class="eng-word">achieve</span>
+          <span class="kor-meaning">성취하다, 달성하다</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2 class="section-title">⏳ 한국사 1일 1제 : 수능 출제 0순위 완벽 정복</h2>
+    <p>시간에 쫓기는 수험생들을 위해, 모의고사와 수능에서 빈출되는 핵심 테마만 쏙쏙 뽑았습니다. 오늘 완벽히 내 것으로 만들 주제는 <strong>'1930년대 이후 일제의 민족 말살 통치'</strong>입니다.</p>
+
+    <div class="quiz-box">
+      <strong>[오늘의 기출 심층 분석]</strong><br>
+      <p>1931년 만주 사변과 1937년 중일 전쟁 이후, 일제는 한국을 침략 전쟁의 병참 기지로 삼고 인적·물적 자원을 수탈하기 위해 1938년 <strong>국가 총동원법</strong>을 제정했습니다. 한국인들을 전쟁에 강제로 동원하기 위해 내선일체를 강조하며 <strong>황국 신민 서사 암송, 신사 참배, 창씨개명</strong>을 강요하는 이른바 '민족 말살 통치'를 자행했습니다.</p>
+      
+      <hr style="border: 0; border-top: 1px dashed #2ecc71; margin: 18px 0;">
+      
+      <strong>👆 [실전 퀴즈] 다음 자료에 해당하는 법령으로 옳은 것을 골라 클릭해보세요!</strong>
+      <blockquote style="background: #fff; padding: 10px; border-left: 3px solid #2ecc71; font-size: 0.9em; margin-bottom: 15px;">
+        "[자료] 정부는 전시(戰時)에 국가 총동원상 필요할 때에는 칙령이 정하는 바에 따라 제국 신민을 징용하여 총동원 업무에 종사하게 할 수 있다."
+      </blockquote>
+      <ul class="quiz-options">
+        <li data-correct="false" data-explanation="회사령은 1910년대 무단 통치 시기에 총독의 허가를 받아야 회사를 세울 수 있게 한 법령입니다.">1. 회사령을 공포하였다.</li>
+        <li data-correct="false" data-explanation="치안 유지법은 1925년 일제가 독립운동과 사회주의 운동을 탄압하기 위해 제정한 법입니다.">2. 치안 유지법을 적용하였다.</li>
+        <li data-correct="true" data-explanation="정답입니다! 제시된 자료는 1938년에 제정된 '국가 총동원법'입니다. 일제는 이 법을 근거로 한국인을 징용, 징병, 위안부 등으로 강제 동원했습니다.">3. 국가 총동원법을 제정하였다.</li>
+        <li data-correct="false" data-explanation="토지 조사 사업은 1910년대 식민지 지세 수입 확보와 토지 약탈을 목적으로 실시되었습니다.">4. 토지 조사 사업을 실시하였다.</li>
+        <li data-correct="false" data-explanation="산미 증식 계획은 1920년대 일본의 식량 부족을 해결하기 위해 한국의 쌀 생산을 늘려 빼앗아 간 정책입니다.">5. 산미 증식 계획을 추진하였다.</li>
+      </ul>
+      
+      <div id="quiz-feedback"></div>
+    </div>
+
+    <div class="history-terms">
+      <h4>💡 [시험 대비 필수 역사 용어 사전]</h4>
+      <p style="font-size: 0.9em; color: #7f8c8d; margin-bottom: 15px;">자주 출제되는 오답 선지의 핵심 개념들도 확실하게 알고 넘어가요! <strong>(클릭하면 뜻이 보입니다)</strong></p>
+      
+      <div class="interactive-term">
+        <span class="term-title">🔍 국가 총동원법</span>
+        <div class="term-desc">1938년, 일제가 중일 전쟁 등 침략 전쟁을 수행하기 위해 조선의 인적(징용, 징병 등) 및 물적 자원(공출 등)을 통제하고 수탈할 수 있도록 제정한 법입니다.</div>
+      </div>
+      
+      <div class="interactive-term">
+        <span class="term-title">🔍 황국 신민 서사</span>
+        <div class="term-desc">1930년대 후반 민족 말살 통치의 일환으로, 한국인들에게 일본 천황에 대한 충성을 맹세하도록 강제로 외우게 한 맹세문입니다.</div>
+      </div>
+
+      <div class="interactive-term">
+        <span class="term-title">🔍 창씨개명</span>
+        <div class="term-desc">한국 고유의 성과 이름을 버리고 일본식 성명으로 바꾸도록 강요한 민족 말살 정책입니다. 이를 따르지 않으면 입학이나 배급 등 일상생활에 심각한 불이익을 주었습니다.</div>
+      </div>
+
+      <div class="interactive-term">
+        <span class="term-title">🔍 치안 유지법</span>
+        <div class="term-desc">1925년 일제가 천황제나 사유재산제를 부정하는 사회주의자 및 항일 독립운동가들을 탄압하기 위해 만든 악법입니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>이든관리형학습센터 · 미사이든학원</strong><br>
+    황붕주 원장 및 교직원 일동<br><br>
+    📍 <strong>위치:</strong> 미사강변대로 80 그린프라자 7층<br>
+    📞 <strong>상담 및 문의:</strong> 010-8442-2817<br>
+    <p style="margin-top: 15px; font-size: 0.9em;">여러분의 흔들림 없는 멘탈과 확고한 목표 달성을 위해 이든이 늘 곁에서 함께 뜁니다.</p>
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    // 1. TTS 및 토글 통합 로직 (data-tts 속성이 있는 모든 요소 대상)
+    const ttsElements = document.querySelectorAll('[data-tts]');
+    
+    ttsElements.forEach(function(element) {
+      element.addEventListener('click', function(e) {
+        // 이벤트 버블링 차단 (중복 실행 방지)
+        e.stopPropagation(); 
+        
+        // --- 음성 재생 로직 ---
+        const textToSpeak = this.getAttribute('data-tts');
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel(); // 기존 재생 중인 음성이 있다면 취소
+          const utterance = new SpeechSynthesisUtterance(textToSpeak);
+          utterance.lang = 'en-US';
+          utterance.rate = 0.9; // 듣기 편한 속도
+          window.speechSynthesis.speak(utterance);
+        } else {
+          alert('현재 사용 중인 브라우저는 음성 지원 기능을 제공하지 않습니다.');
+        }
+
+        // --- 토글(해석/뜻 표시) 로직 ---
+        // 1) 직독직해 청크인 경우
+        if (this.classList.contains('interactive-chunk')) {
+          const korText = this.querySelector('.kor');
+          if (korText) {
+            korText.style.display = (korText.style.display === 'none' || korText.style.display === '') ? 'block' : 'none';
+            this.style.backgroundColor = (korText.style.display === 'block') ? '#eaf2f8' : 'transparent';
+          }
+        } 
+        // 2) 단어장인 경우
+        else if (this.classList.contains('interactive-vocab')) {
+          const meaning = this.querySelector('.kor-meaning');
+          if (meaning) {
+            meaning.style.display = (meaning.style.display === 'none' || meaning.style.display === '') ? 'inline' : 'none';
+            this.classList.toggle('active', meaning.style.display === 'inline');
+          }
+        }
+      });
+    });
+
+    // 2. 한국사 퀴즈 정답 체크 로직
+    const quizOptions = document.querySelectorAll('.quiz-options li');
+    const feedback = document.getElementById('quiz-feedback');
+    
+    quizOptions.forEach(function(option) {
+      option.addEventListener('click', function() {
+        // 모든 옵션 초기화
+        quizOptions.forEach(opt => {
+          opt.classList.remove('quiz-correct', 'quiz-wrong');
+        });
+
+        // 클릭된 옵션 정보 가져오기
+        const isCorrect = this.getAttribute('data-correct') === 'true';
+        const explanation = this.getAttribute('data-explanation');
+
+        if (isCorrect) {
+          this.classList.add('quiz-correct');
+          feedback.style.display = 'block';
+          feedback.style.backgroundColor = '#e8f8f5';
+          feedback.style.border = '1px solid #1abc9c';
+          feedback.style.color = '#2c3e50';
+          feedback.innerHTML = `<strong>🎉 정답입니다!</strong><br><br><p style="margin:0;"><strong>[해설]</strong> ${explanation}</p>`;
+        } else {
+          this.classList.add('quiz-wrong');
+          feedback.style.display = 'block';
+          feedback.style.backgroundColor = '#fdedec';
+          feedback.style.border = '1px solid #e74c3c';
+          feedback.style.color = '#c0392b';
+          feedback.innerHTML = `<strong>❌ 오답입니다. 다시 한번 신중하게 지문을 읽고 골라보세요!</strong>`;
+        }
+      });
+    });
+
+    // 3. 한국사 용어 사전 토글 로직
+    const terms = document.querySelectorAll('.interactive-term');
+    terms.forEach(function(term) {
+      term.addEventListener('click', function() {
+        const desc = this.querySelector('.term-desc');
+        if (desc.style.display === 'none' || desc.style.display === '') {
+          desc.style.display = 'block';
+          this.style.backgroundColor = '#fcf3cf';
+        } else {
+          desc.style.display = 'none';
+          this.style.backgroundColor = '#fff';
+        }
+      });
+    });
+
+  });
+</script>
+
+</body>
+</html>
